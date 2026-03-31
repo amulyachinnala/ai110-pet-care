@@ -3,13 +3,13 @@ from pawpal_system import Task, Pet, Owner, Scheduler
 def main():
     owner = Owner("Amulya")
 
-    pet1 = Pet(name="Cleo", breed="Poodle", age=2)
-    pet2 = Pet(name="Peanut", breed="Golden Retriever", age=1)
+    pet1 = Pet(name="Cleo", species="Cat", age=2)
+    pet2 = Pet(name="Peanut", species="Dog", age=1)
 
-    pet1.add_task(Task(description="Morning Walk", time="07:30", frequency="Daily"))
-    pet1.add_task(Task(description="Dinner", time="18:00", frequency="Daily"))
+    pet1.add_task(Task(name="Morning Walk", duration=30, priority="low", frequency="Daily"))
+    pet1.add_task(Task(name="Dinner", duration=30, priority="high", frequency="Daily"))
 
-    pet2.add_task(Task(description="Vet Appointment", time="09:00", frequency="Monthly"))
+    pet2.add_task(Task(name="Vet Appointment", duration=60, priority="high", frequency="Monthly"))
 
     owner.add_pet(pet1)
     owner.add_pet(pet2)

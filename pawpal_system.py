@@ -3,9 +3,10 @@ from typing import List, Tuple
 
 @dataclass
 class Task:
-    description: str
-    time: str 
-    frequency: str
+    name: str
+    duration: int 
+    priority: str
+    frequency: str = "Daily"
     is_completed: bool = False
 
     def mark_completed(self) -> None:
@@ -14,7 +15,7 @@ class Task:
 @dataclass
 class Pet:
     name: str
-    breed: str
+    species: str
     age: int
     tasks: List[Task] = field(default_factory=list)
 

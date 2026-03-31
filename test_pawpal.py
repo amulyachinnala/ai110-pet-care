@@ -20,7 +20,7 @@ class TestPawPalSystem(unittest.TestCase):
     def test_task_addition(self):
         """Verify that adding a task to a Pet increases that pet's task count."""
         # 1. Setup: Create a pet and a task
-        test_pet = Pet(name="Buddy", breed="Golden Retriever", age=4)
+        test_pet = Pet(name="Buddy", species="Dog", age=4)
         test_task = Task(description="Morning Walk", time="07:30 AM", frequency="Daily")
         
         # 2. Check initial state (should be 0)

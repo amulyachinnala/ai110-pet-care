@@ -1,6 +1,15 @@
 import streamlit as st
+from pawpal_system import Owner, Pet, Task, Scheduler
 
 st.set_page_config(page_title="PawPal+", page_icon="🐾", layout="centered")
+
+#initialize backend objects in session state so they survive page refreshes
+if "app_owner" not in st.session_state:
+    default_owner = Owner("Jordan")
+    default_pet = Pet(name="Mochi", species="Dog", age=2)
+    default_owner.add_pet(default_pet)
+
+    st.session_state.app_owner = default_owner
 
 st.title("🐾 PawPal+")
 
@@ -39,8 +48,14 @@ At minimum, your system should:
 st.divider()
 
 st.subheader("Quick Demo Inputs (UI only)")
-owner_name = st.text_input("Owner name", value="Jordan")
-pet_name = st.text_input("Pet name", value="Mochi")
+##update owner and pet names in backend if user changes them in UI
+owner_name = st.text_input("Owner name", value=st.session_state.app_owner.name) 
+st.session_state.app_owner.name = owner_name
+
+current_pet = st.session_state.app_owner.pets[0]
+pet_name = st.text_input("Pet name", value=current_pet.name)
+current_pet.name = pet_name
+
 species = st.selectbox("Species", ["dog", "cat", "other"])
 
 st.markdown("### Tasks")
@@ -57,14 +72,15 @@ with col2:
 with col3:
     priority = st.selectbox("Priority", ["low", "medium", "high"], index=2)
 
+## wire add task button to class methods
 if st.button("Add task"):
-    st.session_state.tasks.append(
-        {"title": task_title, "duration_minutes": int(duration), "priority": priority}
-    )
-
-if st.session_state.tasks:
-    st.write("Current tasks:")
-    st.table(st.session_state.tasks)
+    new_task = Task(name=task_title, duration=int(duration), priority=priority)
+    current_pet.add_task(new_task)
+    st.success(f"Added '{task_title}' to {current_pet.name}'s profile!")
+if current_pet.tasks:
+    st.write(f"Current tasks for {current_pet.name}:")
+    task_data = [{"Task": t.name, "Duration": t.duration, "Priority": t.priority} for t in current_pet.tasks]
+    st.table(task_data)
 else:
     st.info("No tasks yet. Add one above.")
 
@@ -73,16 +89,13 @@ st.divider()
 st.subheader("Build Schedule")
 st.caption("This button should call your scheduling logic once you implement it.")
 
+## wire generate button to scheduler logic
 if st.button("Generate schedule"):
-    st.warning(
-        "Not implemented yet. Next step: create your scheduling logic (classes/functions) and call it here."
-    )
-    st.markdown(
-        """
-Suggested approach:
-1. Design your UML (draft).
-2. Create class stubs (no logic).
-3. Implement scheduling behavior.
-4. Connect your scheduler here and display results.
-"""
-    )
+    if not current_pet.tasks:
+        st.warning("Please add some tasks first!")
+    else:
+        app_scheduler = Scheduler(owner=st.session_state.app_owner)
+        st.success("Schedule generated!")
+        st.write("### Today's Plan:")
+        for task in current_pet.tasks:
+            st.checkbox(f"**{task.name}** ({task.duration} mins) - Priority: {task.priority}")
