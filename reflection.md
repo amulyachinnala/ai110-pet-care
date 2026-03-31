@@ -7,6 +7,22 @@
 - Briefly describe your initial UML design.
 - What classes did you include, and what responsibilities did you assign to each?
 
+Person class
+    -attributes: name, email, address
+    -methods: getName, getEmail, getAddress
+Owner class (Owner "is a" Person)
+    -attributes: numPets, pets[], preferences, availability
+    -methods: getPets, getPreferences, getAvailability
+Pet class (Owner "has a" Pet)
+    -attributes: name, breed, age, size
+    -methods: getName, getBreed, getAge, getSize
+Task class
+    -attributes: taskName, duration, priority
+    -methods: editDuration, editPriority
+DailyPlan class (DailyPlan "has a" task)
+    -attributes: scheduledTasks[]
+    methods: generateSchedule(owner, tasks)
+
 **b. Design changes**
 
 - Did your design change during implementation?
