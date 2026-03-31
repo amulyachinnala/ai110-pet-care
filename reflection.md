@@ -28,7 +28,7 @@ DailyPlan class (DailyPlan "has a" task)
 - Did your design change during implementation?
 - If yes, describe at least one change and why you made it.
 
----
+Yes, I made it so that a pet had tasks that could be assigned to it (i.e. grooming) and added a method to return the pending tasks. For the owner, I added the functionality to add pets and get all the tasks currently assigned to each pet. I also made a scheduler class that could generate and display the daily schedule.
 
 ## 2. Scheduling Logic and Tradeoffs
 
